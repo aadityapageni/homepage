@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e9e9ed">
+    <title>homepage</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="newtab.js" defer></script>
+  </head>
+  <body>
+    <div class="scene-backdrop" aria-hidden="true">
+      <img class="scene-landscape" id="scene-landscape" alt="">
+      <svg class="scene-celestial" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <clipPath id="scene-sky-clip" clipPathUnits="userSpaceOnUse">
+            <path transform="scale(1.5625)" d="M0 0H1024V270L1000 269 970 261 950 252 925 246 910 234 890 247 860 249 840 245 815 233 800 235 780 241 750 253 720 260 700 255 680 264 650 256 620 249 590 243 560 237 540 229 510 226 480 216 460 199 450 198 430 206 410 203 390 191 370 184 350 179 330 187 310 182 290 174 270 164 250 154 230 142 210 119 192 108 175 114 155 122 135 137 115 148 100 160 80 171 60 184 40 181 20 177 0 178Z"/>
+          </clipPath>
+        </defs>
+        <g class="scene-stars" clip-path="url(#scene-sky-clip)">
+          <g id="scene-starfield" fill="#e0e9ff"></g>
+          <path d="m190 116 72 46 86-57 83 63m320-80 68 45 82-24 74 58m-170 8 71 42 88-22" fill="none" stroke="#f4eedc" stroke-width="1" opacity=".22"/>
+          <g fill="#fff5df">
+            <circle cx="190" cy="116" r="3"/><circle cx="262" cy="162" r="2"/><circle cx="348" cy="105" r="3"/>
+            <circle cx="431" cy="168" r="2"/><circle cx="751" cy="88" r="2.5"/><circle cx="819" cy="133" r="2"/>
+            <circle cx="901" cy="109" r="3"/><circle cx="975" cy="167" r="2"/><circle cx="805" cy="177" r="2"/>
+            <circle cx="877" cy="219" r="2.5"/><circle cx="965" cy="197" r="2"/><circle cx="108" cy="207" r="2"/>
+            <circle cx="1195" cy="91" r="2.5"/><circle cx="1303" cy="236" r="2"/><circle cx="642" cy="197" r="2.5"/>
+            <circle cx="710" cy="142" r="2"/>
+          </g>
+          <g fill="#dce6ff" opacity=".78">
+            <circle cx="45" cy="51" r="1"/><circle cx="127" cy="78" r="1.2"/><circle cx="312" cy="39" r=".9"/>
+            <circle cx="523" cy="69" r="1.4"/><circle cx="604" cy="30" r="1"/><circle cx="1018" cy="45" r="1.3"/>
+            <circle cx="1130" cy="126" r="1"/><circle cx="1380" cy="69" r="1.2"/><circle cx="1511" cy="42" r=".9"/>
+            <circle cx="1458" cy="160" r="1.4"/><circle cx="1575" cy="257" r="1"/><circle cx="1522" cy="371" r="1.2"/>
+            <circle cx="1358" cy="319" r=".8"/><circle cx="1220" cy="367" r="1.4"/><circle cx="1103" cy="291" r="1"/>
+            <circle cx="989" cy="378" r="1.3"/><circle cx="876" cy="319" r=".9"/><circle cx="739" cy="367" r="1.2"/>
+            <circle cx="663" cy="272" r="1"/><circle cx="555" cy="345" r="1.4"/><circle cx="440" cy="279" r=".9"/>
+            <circle cx="349" cy="384" r="1.1"/><circle cx="252" cy="277" r="1"/><circle cx="150" cy="342" r="1.3"/>
+            <circle cx="53" cy="266" r=".9"/><circle cx="90" cy="410" r="1.1"/><circle cx="402" cy="221" r=".8"/>
+            <circle cx="539" cy="204" r="1"/><circle cx="689" cy="85" r=".9"/><circle cx="1058" cy="198" r="1.2"/>
+            <circle cx="1263" cy="178" r=".8"/><circle cx="1442" cy="259" r="1"/><circle cx="1187" cy="270" r="1.1"/>
+            <circle cx="569" cy="414" r=".8"/><circle cx="822" cy="411" r="1"/><circle cx="1075" cy="431" r=".8"/>
+          </g>
+        </g>
+      </svg>
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="scene-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--scene-sky-top)"/>
+            <stop offset=".58" style="stop-color:var(--scene-sky-middle)"/>
+            <stop offset="1" style="stop-color:var(--scene-sky-horizon)"/>
+          </linearGradient>
+          <radialGradient id="scene-sun-glow">
+            <stop offset="0" style="stop-color:var(--scene-sun);stop-opacity:.95"/>
+            <stop offset=".36" style="stop-color:var(--scene-sun);stop-opacity:.45"/>
+            <stop offset="1" style="stop-color:var(--scene-sun);stop-opacity:0"/>
+          </radialGradient>
+          <linearGradient id="scene-mountain" x1="0" y1="0" x2=".8" y2="1">
+            <stop offset="0" style="stop-color:var(--scene-mountain)"/>
+            <stop offset="1" style="stop-color:var(--scene-mountain-shadow)"/>
+          </linearGradient>
+          <linearGradient id="scene-field" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--scene-field-light)"/>
+            <stop offset="1" style="stop-color:var(--scene-field)"/>
+          </linearGradient>
+          <linearGradient id="scene-cabin-wall" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style="stop-color:var(--scene-cabin-light)"/>
+            <stop offset="1" style="stop-color:var(--scene-cabin)"/>
+          </linearGradient>
+          <linearGradient id="scene-thatch-roof" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--scene-roof-light)"/>
+            <stop offset="1" style="stop-color:var(--scene-roof)"/>
+          </linearGradient>
+          <filter id="scene-cloud-soften" x="-10%" y="-25%" width="120%" height="150%">
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+          <filter id="scene-paint-texture" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="12" result="canvasGrain"/>
+            <feColorMatrix in="canvasGrain" type="saturate" values="0" result="grayGrain"/>
+            <feComponentTransfer in="grayGrain" result="softGrain">
+              <feFuncA type="table" tableValues="0 .14"/>
+            </feComponentTransfer>
+            <feBlend in="SourceGraphic" in2="softGrain" mode="soft-light"/>
+          </filter>
+        </defs>
+        <rect width="1440" height="900" fill="url(#scene-sky)"/>
+        <g class="scene-stars">
+          <path d="m248 126 78 38 93-55 87 70m310-84 62 44 93-22 75 58m-196 6 80 46 89-25" fill="none" stroke="var(--scene-star)" stroke-width="1" opacity=".38"/>
+          <g fill="var(--scene-star)">
+            <circle cx="248" cy="126" r="3"/><circle cx="326" cy="164" r="2.5"/><circle cx="419" cy="109" r="3.5"/>
+            <circle cx="506" cy="179" r="2.5"/><circle cx="816" cy="95" r="3"/><circle cx="878" cy="139" r="2.5"/>
+            <circle cx="971" cy="117" r="3.5"/><circle cx="1046" cy="175" r="2.5"/><circle cx="850" cy="181" r="2"/>
+            <circle cx="930" cy="227" r="3"/><circle cx="1019" cy="202" r="2"/>
+            <circle cx="115" cy="213" r="2"/><circle cx="1176" cy="92" r="2.5"/><circle cx="1285" cy="242" r="2"/>
+            <circle cx="644" cy="207" r="2.5"/><circle cx="710" cy="148" r="2"/>
+          </g>
+        </g>
+        <g class="scene-sun">
+          <circle cx="1110" cy="235" r="190" fill="url(#scene-sun-glow)"/>
+          <circle cx="1110" cy="235" r="48" fill="var(--scene-sun)"/>
+          <g class="scene-rays" stroke="var(--scene-sun)" stroke-linecap="round">
+            <path d="M1110 153v-31M1110 348v-31M1028 235h-31M1223 235h-31M1052 177l-22-22M1190 315l-22-22M1168 177l22-22M1030 315l22-22" stroke-width="3" opacity=".55"/>
+          </g>
+        </g>
+        <g class="scene-moon">
+          <circle cx="1110" cy="235" r="58" fill="var(--scene-moon)"/>
+          <circle cx="1138" cy="214" r="52" fill="var(--scene-sky-top)"/>
+        </g>
+        <g class="scene-clouds" fill="var(--scene-cloud)">
+          <path d="M20 252c70-56 162-65 239-23 50-38 122-32 166 10-81-13-138 5-190 42-76-28-145-26-215 2Z" opacity=".34" filter="url(#scene-cloud-soften)"/>
+          <path d="M465 175c58-41 126-44 184-8 39-27 91-25 128 8-63-8-109 7-151 34-57-20-108-19-161 2Z" opacity=".32" filter="url(#scene-cloud-soften)"/>
+          <path d="M1110 365c63-49 140-52 207-14 40-30 95-28 132 7-67-11-113 8-158 38-65-24-118-21-181 6Z" opacity=".3" filter="url(#scene-cloud-soften)"/>
+        </g>
+        <g filter="url(#scene-paint-texture)">
+        <path d="M-70 523c93-41 183-79 275-98 77-16 124-34 180-94 56-59 104-141 166-202 31-31 57-45 82-35 35 14 54 61 81 104 25 40 56 78 87 115-75 63-148 131-223 178-101 64-204 92-321 92H-70Z" fill="url(#scene-mountain)"/>
+        <path d="M600 530c70-52 135-106 184-173 46-63 74-139 112-225 20-45 39-81 65-82 31-1 56 43 84 89 39 64 66 125 120 167 68 53 151 85 245 143v151H600Z" fill="url(#scene-mountain)" opacity=".96"/>
+        <path d="M527 226c38-48 75-109 111-151 25-29 43-42 63-34 27 10 46 46 67 79 24 37 49 67 77 99-26-13-47-21-66-7-17-15-33-34-48-54-21 27-40 57-58 88-17-13-33-23-51-23-21 0-42 13-65 35-11-10-21-20-30-32Z" fill="var(--scene-snow)"/>
+        <path d="M788 224c28-49 57-112 88-153 25-34 44-49 65-40 27 12 48 52 71 90 23 38 48 73 76 107-24-12-47-17-67-4-18-17-35-37-52-59-22 29-42 62-60 92-19-14-36-26-55-27-20-1-40 11-66 32Z" fill="var(--scene-snow)"/>
+        <path d="M568 196c30-46 63-98 92-123 10-9 20-16 31-13 22 5 41 36 57 64-18-12-32-14-45-5-17 13-29 40-48 65-17 23-32 41-51 62-12-18-24-33-36-50Zm259-6c23-40 46-84 69-108 10-10 18-14 28-9 21 9 39 38 56 65-19-11-33-13-47-2-17 13-30 38-47 61-17 24-30 42-49 62-10-22-21-43-32-69Z" fill="var(--scene-snow-shadow)" opacity=".8"/>
+        <path d="M388 379c68-32 106-77 146-126m-91 160c76-46 117-100 154-157m227 95c44-40 79-92 112-146m-77 184c39-35 70-76 99-119m173 107c62 31 121 63 183 101" fill="none" stroke="var(--scene-mountain-highlight)" stroke-width="11" stroke-linecap="round" opacity=".48"/>
+        <path d="M582 300c26-42 45-73 63-95m-7 124c32-42 55-77 79-108m159 48c22-38 39-70 56-95m-34 129c27-32 48-60 65-90" fill="none" stroke="var(--scene-snow-shadow)" stroke-width="8" stroke-linecap="round" opacity=".68"/>
+        <path d="M-70 623c93-63 172-118 269-129 87-10 145 50 225 69 99 23 169-24 232-99 45-54 93-116 150-130 46-12 81 19 108 60 26 40 39 87 76 116 55 43 119 35 184 24 104-17 193 4 296 77v187H-70Z" fill="var(--scene-midground)"/>
+        <path d="M612 545c68-29 122-111 174-170 27-31 49-46 74-44 29 3 48 32 68 62-38-16-59-7-80 19-25 30-52 69-87 95-40 30-85 51-149 38Z" fill="var(--scene-mountain-highlight)" opacity=".47"/>
+        <path d="M-50 664c106-53 223-91 347-69 99 18 156 72 253 77 122 7 203-47 290-86 118-54 226-50 337-5 81 33 163 75 273 67v252H-50Z" fill="var(--scene-hill)"/>
+        <path d="M-45 718c112-67 238-78 365-49 113 26 195 69 303 73 123 5 205-44 304-82 114-44 220-47 328-18 84 23 154 54 235 62v196H-45Z" fill="url(#scene-field)"/>
+        <g class="scene-village">
+          <path d="M124 592c44-8 101-10 151 0v83c-50 13-104 11-151 0Z" fill="url(#scene-cabin-wall)"/>
+          <path d="M103 599c34-25 84-60 120-86 12-9 20-9 32 0 39 30 80 62 111 88-5 7-13 10-20 8l-105-66-118 66c-8 4-16-2-20-10Z" fill="url(#scene-thatch-roof)"/>
+          <path d="M138 611c35-13 83-14 125-2v12c-41-8-80-7-125 5Zm-5 53h55v-31h-55Zm108 12h26v-59h-26Z" fill="var(--scene-window)"/>
+          <path d="M327 626c37-8 82-9 125 0v67c-40 12-85 11-125 0Z" fill="url(#scene-cabin-wall)"/>
+          <path d="M307 634c29-20 72-54 101-73 10-7 17-7 27 1 36 27 69 51 99 76-5 8-11 11-19 7l-86-52-99 53c-9 4-17-3-23-12Z" fill="url(#scene-thatch-roof)"/>
+          <path d="M344 643h46v12h-46Zm-1 35h43v-25h-43Zm77 15h23v-48h-23Z" fill="var(--scene-window)"/>
+          <path d="M124 592c43-6 106-8 151 0m52 34c36-7 86-8 125 0" fill="none" stroke="var(--scene-cabin-light)" stroke-width="5" opacity=".58"/>
+          <path d="m122 579 101-71m-91 84 105-73m-87 83 105-71m43 52 89-62m-76 73 91-63m-70 74 87-61" fill="none" stroke="var(--scene-roof-light)" stroke-width="3" stroke-linecap="round" opacity=".72"/>
+          <path d="M217 672v25m194-1v22" stroke="var(--scene-bark)" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g class="scene-evergreens" fill="var(--scene-evergreen)">
+          <path d="M34 658c15-25 24-50 34-72 9-19 18-40 25-63 14 29 24 55 35 78 9 20 18 39 34 57-22-7-40-7-61-1-23-6-44-6-67 1Zm246-35c12-20 20-40 28-57 8-16 15-33 21-52 12 23 20 45 29 64 8 16 15 31 28 46-18-5-33-5-50-1-18-5-36-5-56 0Zm848 24c14-23 23-45 32-65 8-17 16-36 23-57 13 27 22 50 32 72 9 18 17 35 32 51-20-6-37-6-56-1-20-5-41-5-63 0Zm164-37c10-17 17-34 24-49 7-14 13-28 18-45 10 20 17 39 25 55 7 14 13 27 24 40-15-4-28-4-42-1-15-4-30-4-49 0Z"/>
+        </g>
+        <g class="scene-deciduous">
+          <path d="M113 610c-18-21-19-48-4-66-7-23 12-45 35-43 11-26 46-28 60-5 24-4 40 19 30 40 17 19 9 47-14 56-9 25-40 32-60 15-17 15-40 16-53 3Z" fill="var(--scene-leaves)"/>
+          <path d="M108 583c5-25 26-42 49-41 19-19 46-11 53 6 22 0 34 17 27 35-16-13-31-17-47-10-24-11-46-3-63 10Z" fill="var(--scene-leaf-shadow)" opacity=".42"/>
+          <path d="M120 562c16-16 34-21 49-17m-22 8c14-16 33-22 49-16m-11 36c13-13 25-17 39-12m-84 19c12-10 22-13 34-10" fill="none" stroke="var(--scene-leaf-highlight)" stroke-width="8" stroke-linecap="round" opacity=".58"/>
+          <path d="M144 599c-9-18-4-34 8-45m23 49c11-15 12-29 7-42m-30 69 5-57m-1 32-16-17m16 8 17-17" fill="none" stroke="var(--scene-bark)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M353 617c-16-18-17-42-3-58-6-20 11-40 31-38 10-23 41-24 53-4 21-3 36 17 27 36 15 16 8 41-12 49-8 22-35 28-53 13-15 13-35 14-47 2Z" fill="var(--scene-leaves)"/>
+          <path d="M348 591c5-22 22-37 42-36 16-17 40-10 46 5 19 0 30 15 24 31-14-11-27-14-41-8-20-9-40-2-56 8Z" fill="var(--scene-leaf-shadow)" opacity=".42"/>
+          <path d="M359 573c14-14 29-18 42-14m-18 6c12-13 28-18 42-13m-8 28c11-11 21-14 33-10m-72 15c10-8 19-10 29-8" fill="none" stroke="var(--scene-leaf-highlight)" stroke-width="7" stroke-linecap="round" opacity=".58"/>
+          <path d="M380 607c-7-16-4-30 7-40m20 43c10-13 10-25 6-36m-26 60 4-49m-1 28-14-15m15 8 15-15" fill="none" stroke="var(--scene-bark)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M1170 612c-15-18-16-42-2-58-5-20 12-38 32-36 9-22 39-23 51-4 20-3 35 16 27 35 14 16 7 39-12 47-7 21-33 27-50 13-14 12-34 14-46 3Z" fill="var(--scene-leaves)"/>
+          <path d="M1166 587c5-20 20-35 38-34 15-16 36-9 42 5 18 0 27 14 22 29-13-10-24-13-37-8-19-8-37-2-52 8Z" fill="var(--scene-leaf-shadow)" opacity=".42"/>
+          <path d="M1177 570c13-13 27-17 39-13m-17 6c11-12 26-16 39-12m-8 26c10-10 20-13 30-9m-67 13c9-7 17-9 27-7" fill="none" stroke="var(--scene-leaf-highlight)" stroke-width="6" stroke-linecap="round" opacity=".58"/>
+          <path d="M1197 604c-7-15-3-28 7-38m19 41c9-12 9-24 5-34m-25 57 4-47m-1 27-13-14m14 7 14-14" fill="none" stroke="var(--scene-bark)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g class="scene-blossoms" fill="var(--scene-blossom)">
+          <circle cx="119" cy="548" r="3"/><circle cx="163" cy="529" r="3.5"/><circle cx="206" cy="555" r="3"/>
+          <circle cx="363" cy="548" r="3"/><circle cx="411" cy="535" r="3"/><circle cx="1176" cy="548" r="3"/>
+        </g>
+        <path d="M-45 735c117-61 243-74 367-42 111 28 194 74 304 78 126 5 215-43 311-80 115-45 218-48 330-16 82 23 156 56 229 66v159H-45Z" fill="var(--scene-field)"/>
+        <g fill="none" stroke="var(--scene-field-light)" stroke-linecap="round" opacity=".78">
+          <path d="M-20 766c132-63 249-60 369-25 125 36 212 73 338 62 117-10 197-55 294-84 121-37 237-32 371 18" stroke-width="14"/>
+          <path d="M-36 822c147-52 264-48 386-13 117 34 216 67 333 53 119-14 205-58 302-80 131-30 250-14 379 32" stroke-width="10" opacity=".68"/>
+          <path d="M-20 879c161-47 274-36 398-4 119 31 217 49 329 31 131-21 213-58 309-72 133-20 255 3 370 44" stroke-width="8" opacity=".55"/>
+        </g>
+        <g class="scene-brushwork" fill="none" stroke-linecap="round">
+          <path d="M531 243c34-61 57-103 84-132m107 71c-23-25-39-49-52-76m145 82c20-40 37-68 55-89m-672 316c38-17 74-31 116-36m460-11c37-34 65-77 102-102m-622 327c42 7 80 22 111 42m598-89c42-10 80-10 120-2" stroke="var(--scene-brush)" stroke-width="7" opacity=".46"/>
+          <path d="M-5 794c103-34 190-39 281-17m515 35c91-13 163-47 244-63m-718 117c103-22 187-16 277 8" stroke="var(--scene-field-light)" stroke-width="4" opacity=".56"/>
+        </g>
+        <rect class="scene-winter-snow" y="730" width="1440" height="170" fill="var(--scene-winter-ground)"/>
+        </g>
+      </svg>
+    </div>
+    <label class="scenery-view-toggle">
+      <input id="scenery-only" type="checkbox" aria-controls="app-shell">
+      <span>Background only</span>
+    </label>
+    <div class="app-shell" id="app-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="brand" href="#" aria-label="homepage home">
+            <span class="brand-mark" aria-hidden="true">h</span>
+            <span>homepage</span>
+          </a>
+          <button class="weather-pill" id="weather-pill" type="button" aria-label="Set weather location" aria-controls="weather-popover" aria-expanded="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.7 1.1 3.5 3.5 0 0 0 1.3 6.9Z"/></svg>
+            <span id="weather-summary">Set city</span>
+            <strong id="weather-temperature"></strong>
+          </button>
+          <section class="weather-popover" id="weather-popover" role="dialog" aria-labelledby="weather-location" hidden>
+            <button class="weather-popover-close" id="weather-popover-close" type="button" aria-label="Close weather details">×</button>
+            <div class="weather-current">
+              <div class="weather-current-main">
+                <span class="weather-icon weather-icon-large" id="weather-current-icon" aria-hidden="true"></span>
+                <div class="weather-temperature-large"><strong id="weather-detail-temperature">—</strong><span>°C</span></div>
+                <p class="weather-condition" id="weather-condition"></p>
+              </div>
+              <div class="weather-current-details">
+                <p class="weather-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg><strong id="weather-location">—</strong></p>
+                <div class="weather-stats">
+                  <div><span>FEELS</span><strong><span id="weather-feels-like">—</span>°C</strong></div>
+                  <div><span>WIND</span><strong><span id="weather-wind">—</span> km/h</strong></div>
+                  <div><span>HUMID</span><strong><span id="weather-humidity">—</span>%</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="weather-forecast" id="weather-forecast" aria-label="Three-day forecast"></div>
+            <footer class="weather-popover-footer">
+              <span id="weather-popover-status" role="status" aria-live="polite"></span>
+              <button id="weather-refresh" type="button">Refresh</button>
+              <button id="weather-settings" type="button">Settings</button>
+            </footer>
+          </section>
+        </div>
+        <div class="topbar-right">
+          <span class="local-badge"><span aria-hidden="true"></span> saved on this device</span>
+          <button class="icon-button" id="export-button" type="button" aria-label="Export your data" title="Export data">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v5h14v-5"/></svg>
+          </button>
+          <button class="icon-button" id="import-button" type="button" aria-label="Import your data" title="Import data">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v6h14v-6"/></svg>
+          </button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+      </header>
+
+      <main>
+        <section class="welcome-row">
+          <div class="top-sites-section">
+            <p class="eyebrow">TOP SITES</p>
+            <nav class="top-sites-grid" id="top-sites" aria-label="Firefox top sites">
+              <p class="top-sites-message" id="top-sites-message" role="status">Loading top sites…</p>
+            </nav>
+          </div>
+          <div class="clock-wrap">
+            <span class="clock" id="clock">--:--</span>
+            <span class="clock-caption">your time, your pace</span>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Workspace">
+          <aside class="sidebar">
+            <nav class="primary-nav" aria-label="Views">
+              <button class="board-link" id="workspace-nav" type="button" aria-current="false">
+                <span class="board-glyph" aria-hidden="true">◇</span>
+                <span class="board-name">Workspace</span>
+              </button>
+              <button class="board-link tracker-link" id="tracker-nav" type="button" aria-current="page">
+                <span class="board-glyph" aria-hidden="true">◷</span>
+                <span class="board-name">Time tracker</span>
+                <span class="board-count" id="tracked-today">0m</span>
+              </button>
+            </nav>
+            <div class="sidebar-note">
+              <span class="sparkle" aria-hidden="true">✳</span>
+              <p>Your thoughts stay yours.<br>Everything is stored locally.</p>
+            </div>
+            <button class="settings-button" id="settings-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4L17 17.4a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+              <span>Settings</span>
+            </button>
+            <div class="sidebar-footer">
+              <a href="https://www.mozilla.org/firefox/" target="_blank" rel="noreferrer">Made for Firefox</a>
+              <span>·</span>
+              <span>Open source</span>
+            </div>
+          </aside>
+
+          <section class="board-content" id="board-content">
+            <div class="board-heading">
+              <div>
+                <p class="eyebrow">YOUR SPACE</p>
+                <h2>Workspace</h2>
+              </div>
+            </div>
+
+            <div class="content-grid">
+              <section class="panel notes-panel" aria-labelledby="notes-heading">
+                <div class="panel-heading">
+                  <div class="panel-title-group">
+                    <span class="panel-icon note-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5zM8 8h8M8 12h8M8 16h4"/></svg>
+                    </span>
+                    <div>
+                      <h3 id="notes-heading">Notes</h3>
+                      <p class="panel-subtitle">Catch a thought before it wanders.</p>
+                    </div>
+                  </div>
+                  <button class="add-button" id="add-note-button" type="button"><span>+</span> New note</button>
+                </div>
+                <div class="notes-list" id="notes-list"></div>
+              </section>
+
+              <div class="right-column">
+                <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+                  <div class="panel-heading">
+                    <div class="panel-title-group">
+                      <span class="panel-icon task-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+                      </span>
+                      <div>
+                        <h3 id="tasks-heading">A few things</h3>
+                        <p class="panel-subtitle" id="task-count">Make room for what matters.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <form id="task-form" class="task-form">
+                    <label class="sr-only" for="task-input">Add a task</label>
+                    <input id="task-input" type="text" maxlength="180" placeholder="Add something to your list…" autocomplete="off">
+                    <button type="submit" aria-label="Add task">+</button>
+                  </form>
+                  <ul class="task-list" id="task-list"></ul>
+                </section>
+
+                <section class="panel home-tracker-panel" aria-labelledby="home-tracker-heading">
+                  <div class="panel-heading">
+                    <div class="panel-title-group">
+                      <span class="panel-icon tracker-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+                      </span>
+                      <div>
+                        <h3 id="home-tracker-heading">Time tracker</h3>
+                        <p class="panel-subtitle">Your browsing today.</p>
+                      </div>
+                    </div>
+                    <button class="text-button" id="open-tracker-button" type="button">View report</button>
+                  </div>
+                  <div class="home-tracker-summary">
+                    <strong id="home-tracked-total">0m</strong>
+                    <span>tracked today</span>
+                    <span id="home-tracker-state" class="home-tracker-state"></span>
+                  </div>
+                  <div class="home-tracker-sites" id="home-tracker-sites" aria-label="Most visited sites today"></div>
+                </section>
+
+                <section class="panel focus-panel" aria-labelledby="focus-heading">
+                  <div class="focus-topline">
+                    <div class="panel-title-group">
+                      <span class="panel-icon focus-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+                      </span>
+                      <div>
+                        <h3 id="focus-heading">Focus time</h3>
+                        <p class="panel-subtitle">One thing at a time.</p>
+                      </div>
+                    </div>
+                    <label class="duration-select">
+                      <span class="sr-only">Focus session length</span>
+                      <select id="duration-select" aria-label="Focus session length">
+                        <option value="15">15 min</option>
+                        <option value="25" selected>25 min</option>
+                        <option value="45">45 min</option>
+                        <option value="60">60 min</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="timer-row">
+                    <span class="timer" id="timer" aria-live="polite">25:00</span>
+                    <div class="timer-actions">
+                      <button class="focus-button" id="focus-toggle" type="button">Start focus</button>
+                      <button class="timer-reset" id="timer-reset" type="button" aria-label="Reset timer" title="Reset timer">↺</button>
+                    </div>
+                  </div>
+                  <div class="focus-footer">
+                    <span><span class="status-dot"></span><span id="focus-status">Ready when you are</span></span>
+                    <span><strong id="session-count">0</strong> sessions completed</span>
+                  </div>
+                </section>
+              </div>
+            </div>
+            <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="tracking-view" id="tracking-view" aria-labelledby="tracking-title" hidden>
+            <header class="tracking-header">
+              <div>
+                <p class="eyebrow">YOUR ACTIVITY</p>
+                <h2 id="tracking-title">Time tracker</h2>
+                <p class="tracking-intro">A clear picture of where your browsing time goes.</p>
+              </div>
+              <div class="tracking-controls">
+                <label class="period-select">
+                  <span class="sr-only">Report period</span>
+                  <select id="activity-period" aria-label="Report period">
+                    <option value="today">Today</option>
+                    <option value="week" selected>Last 7 days</option>
+                  </select>
+                </label>
+                <button class="pause-button" id="tracking-toggle" type="button">Pause tracking</button>
+              </div>
+            </header>
+
+            <div class="tracking-metrics">
+              <article class="metric-card">
+                <span class="metric-label">TIME TRACKED</span>
+                <strong id="activity-total">0m</strong>
+                <span class="metric-caption" id="activity-total-caption">Across your active tabs</span>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">TOP SITE</span>
+                <strong class="metric-site" id="activity-top-site">—</strong>
+                <span class="metric-caption" id="activity-top-time">No activity yet</span>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">SITES VISITED</span>
+                <strong id="activity-site-count">0</strong>
+                <span class="metric-caption">Unique websites in this period</span>
+              </article>
+            </div>
+
+            <div class="tracking-grid">
+              <section class="panel activity-chart-panel" aria-labelledby="chart-heading">
+                <div class="panel-heading">
+                  <div>
+                    <h3 id="chart-heading">Daily activity</h3>
+                    <p class="panel-subtitle">Your time across the last 7 days.</p>
+                  </div>
+                  <span class="chart-unit">ACTIVE TIME</span>
+                </div>
+                <div class="activity-chart" id="activity-chart" aria-label="Daily browsing time for the last seven days"></div>
+                <div class="category-section">
+                  <p class="category-title">TIME BY CATEGORY</p>
+                  <div class="category-list" id="category-breakdown"></div>
+                </div>
+              </section>
+
+              <section class="panel site-activity-panel" aria-labelledby="sites-heading">
+                <div class="panel-heading">
+                  <div>
+                    <h3 id="sites-heading">Websites</h3>
+                    <p class="panel-subtitle" id="site-list-caption">Time by site.</p>
+                  </div>
+                </div>
+                <div class="site-list" id="activity-sites"></div>
+              </section>
+            </div>
+
+            <footer class="tracking-footer">
+              <p><span class="status-dot"></span> Only active-tab hostnames are saved on this device. Page paths are never recorded; tracking pauses when Firefox is idle or unfocused.</p>
+              <button class="text-button" id="clear-activity" type="button">Clear activity</button>
+            </footer>
+            <p class="status-message" id="activity-status" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+      </main>
+    </div>
+    <dialog class="modal settings-dialog" id="settings-dialog" aria-labelledby="settings-dialog-title">
+      <form id="settings-form">
+        <p class="eyebrow">MAKE THIS YOUR SPACE</p>
+        <h2 id="settings-dialog-title">Settings</h2>
+        <fieldset class="theme-setting" id="theme-options">
+          <legend>Appearance</legend>
+          <p class="theme-hint">Choose a palette inspired by official Omarchy themes.</p>
+          <div class="theme-grid">
+            <label class="theme-choice">
+              <input type="radio" name="theme" value="original">
+              <span class="theme-card">
+                <span class="theme-swatches theme-swatches-original" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong>Original</strong>
+                <small>Soft stone</small>
+              </span>
+            </label>
+            <label class="theme-choice">
+              <input type="radio" name="theme" value="everforest">
+              <span class="theme-card">
+                <span class="theme-swatches theme-swatches-everforest" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong>Everforest</strong>
+                <small>Forest green</small>
+              </span>
+            </label>
+            <label class="theme-choice">
+              <input type="radio" name="theme" value="catppuccin">
+              <span class="theme-card">
+                <span class="theme-swatches theme-swatches-catppuccin" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong>Catppuccin</strong>
+                <small>Mocha blue</small>
+              </span>
+            </label>
+            <label class="theme-choice">
+              <input type="radio" name="theme" value="gruvbox">
+              <span class="theme-card">
+                <span class="theme-swatches theme-swatches-gruvbox" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong>Gruvbox</strong>
+                <small>Warm earth</small>
+              </span>
+            </label>
+            <label class="theme-choice">
+              <input type="radio" name="theme" value="nord">
+              <span class="theme-card">
+                <span class="theme-swatches theme-swatches-nord" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong>Nord</strong>
+                <small>Arctic slate</small>
+              </span>
+            </label>
+            <label class="theme-choice">
+              <input type="radio" name="theme" value="tokyo-night">
+              <span class="theme-card">
+                <span class="theme-swatches theme-swatches-tokyo-night" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong>Tokyo Night</strong>
+                <small>Indigo dusk</small>
+              </span>
+            </label>
+            <label class="theme-choice">
+              <input type="radio" name="theme" value="matte-black">
+              <span class="theme-card">
+                <span class="theme-swatches theme-swatches-matte-black" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong>Matte Black</strong>
+                <small>Charcoal amber</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+        <label class="setting-row" for="scenery-enabled">
+          <input id="scenery-enabled" type="checkbox">
+          <span>
+            <strong>Animated landscape</strong>
+            <small>Local mountain scenery shifts through the day and seasons, with no video stream.</small>
+          </span>
+        </label>
+        <p class="scenery-privacy">Seasonal colors use your weather location when available; otherwise they follow the Northern Hemisphere calendar. No extra location lookup is made.</p>
+        <label class="setting-row" for="weather-enabled">
+          <input id="weather-enabled" type="checkbox">
+          <span>
+            <strong>Enable weather pill</strong>
+            <small>Weather is off until you turn it on.</small>
+          </span>
+        </label>
+        <label class="setting-row" for="weather-auto-location">
+          <input id="weather-auto-location" type="checkbox" disabled>
+          <span>
+            <strong>Automatically detect location</strong>
+            <small>Estimate your location from your network IP.</small>
+          </span>
+        </label>
+        <label class="modal-label" for="weather-city-input">City or place (manual)</label>
+        <input id="weather-city-input" type="text" maxlength="60" placeholder="e.g. Kathmandu" autocomplete="off" disabled>
+        <p class="weather-privacy">Automatic location is approximate and uses your network IP; wttr.in receives that IP to estimate your area. It does not use device GPS. Leave this off to enter a city manually.</p>
+        <p class="settings-message" id="settings-message" role="status" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button class="modal-cancel" id="settings-cancel" type="button">Cancel</button>
+          <button class="focus-button" type="submit">Save settings</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
