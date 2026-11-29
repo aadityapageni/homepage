@@ -1170,6 +1170,18 @@ html[data-theme] button {
 .scene-backdrop > svg:not(.scene-celestial) { display: none; }
 .scene-landscape { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .scene-celestial { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+html[data-scenery="true"][data-rain="true"] .scene-backdrop::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  content: "";
+  background: url("assets/rain.svg") repeat;
+  opacity: .7;
+  animation: scene-rainfall 1.8s linear infinite;
+}
+@keyframes scene-rainfall {
+  to { background-position: 0 256px; }
+}
 html[data-scenery="true"][data-time="night"] .scene-celestial .scene-stars { display: block; animation: scene-star-twinkle 4s ease-in-out infinite alternate; }
 html[data-scenery="true"] body { background: transparent; }
 html[data-scenery="true"] .scene-backdrop { visibility: visible; opacity: 1; }
@@ -1231,7 +1243,7 @@ html[data-scenery="true"] .app-shell .focus-panel {
 }
 @media (prefers-reduced-motion: reduce) {
   .scene-backdrop { transition: none; }
-  .scene-stars { animation: none !important; }
+  .scene-stars, .scene-backdrop::after { animation: none !important; }
 }
 
 html[data-scenery="true"][data-theme] body { background: transparent; }

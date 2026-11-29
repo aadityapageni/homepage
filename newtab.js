@@ -185,6 +185,7 @@ function renderScenery() {
   if (!sceneryEnabled) {
     delete root.dataset.time;
     delete root.dataset.season;
+    delete root.dataset.rain;
     delete root.dataset.backgroundOnly;
     byId("scenery-only").checked = false;
     const landscape = document.getElementById("scene-landscape");
@@ -208,6 +209,7 @@ function renderScenery() {
     : month >= 5 && month <= 7 ? "summer"
       : month >= 8 && month <= 10 ? "autumn"
         : "winter";
+  root.dataset.rain = String(root.dataset.season === "summer" && hour >= 15 && hour < 17);
   const landscape = document.getElementById("scene-landscape");
   const frame = `${root.dataset.season}-${String(hour).padStart(2, "0")}`;
   if (landscape && landscape.dataset.frame !== frame) {

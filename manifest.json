@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "homepage",
-  "version": "1.1.19",
+  "version": "1.1.20",
   "description": "A local-first new tab for Firefox top sites, notes, tasks, focus sessions, time reports, and optional weather.",
   "browser_specific_settings": {
     "gecko": {

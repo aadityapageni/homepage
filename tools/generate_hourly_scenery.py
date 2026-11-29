@@ -65,7 +65,7 @@ def sky_mask():
     return mask
 
 
-def celestial(hour, stars, mask):
+def celestial(hour, stars, mask, rainy):
     layer = Image.new("RGBA", SIZE)
     draw = ImageDraw.Draw(layer)
     rng = random.Random(1472)
@@ -75,7 +75,7 @@ def celestial(hour, stars, mask):
         draw.ellipse((x-radius, y-radius, x+radius, y+radius),
                      fill=(225, 233, 255, round(stars * rng.randrange(90, 190))))
 
-    if 6 <= hour <= 18:
+    if 6 <= hour <= 18 and not rainy:
         progress = (hour - 6) / 12
         x = round(940 - 100 * progress)
         y = round(210 - 135 * math.sin(math.pi * progress))
@@ -119,13 +119,17 @@ def celestial(hour, stars, mask):
     return layer
 
 
-def render(base, hour, mask):
+def render(base, hour, mask, rainy):
     brightness, tint, tint_amount, sky_tint, sky_amount, stars = interpolate(hour)
     scene = ImageEnhance.Brightness(base).enhance(brightness)
     scene = Image.blend(scene, Image.new("RGB", SIZE, tint), tint_amount)
     sky = Image.blend(scene, Image.new("RGB", SIZE, sky_tint), sky_amount)
-    scene = Image.composite(sky, scene, mask).convert("RGBA")
-    return Image.alpha_composite(scene, celestial(hour, stars, mask)).convert("RGB")
+    if rainy:
+        scene = Image.blend(ImageEnhance.Color(scene).enhance(.8),
+                            Image.new("RGB", SIZE, (112, 132, 145)), .18)
+        sky = Image.blend(sky, Image.new("RGB", SIZE, (116, 135, 149)), .35)
+    scene = Image.composite(sky, scene, mask.filter(ImageFilter.GaussianBlur(12))).convert("RGBA")
+    return Image.alpha_composite(scene, celestial(hour, stars, mask, rainy)).convert("RGB")
 
 
 def main():
@@ -138,7 +142,8 @@ def main():
             raise ValueError(f"Unexpected {season} image size: {base.size}")
         for hour in range(24):
             output = OUTPUT / f"landscape-{season}-{hour:02}.webp"
-            render(base, hour, mask).save(output, "WEBP", quality=90, method=4)
+            rainy = season == "summer" and 15 <= hour < 17
+            render(base, hour, mask, rainy).save(output, "WEBP", quality=90, method=4)
         print(f"Rendered 24 {season} images")
 
 
